@@ -176,24 +176,45 @@ After initial setup, admin user is created automatically:
 
 ```
 PlacementPortal/
-├── app.py                 # Main Flask application
-├── config.py              # Configuration
-├── models.py              # Database models
-├── routes.py              # API routes
-├── auth.py                # Authentication utilities
-├── cache.py               # Redis caching utilities
-├── celery_app.py          # Celery configuration
-├── tasks.py               # Celery tasks
-├── jobs.py                # Scheduled jobs
-├── offer_letter.py        # Offer letter generator
-├── requirements.txt       # Python dependencies
-├── .env.example           # Environment variables template
+│
+├── backend/
+│   ├── app.py
+│   ├── config.py
+│   ├── celery_app.py
+│   ├── jobs.py
+│   ├── offer_letter.py
+│   ├── tasks.py
+│   ├── run.py
+│   ├── cache.py
+│   ├── instance/
+│   │   └── (instance-specific configs)
+│   ├── models/
+│   │   └── models.py
+│   ├── routes/
+│   │   ├── auth.py
+│   │   └── routes.py
+│   ├── uploads/
+│   │   └── resumes/
+│   └── __pycache__/
+│
 ├── frontend/
-│   ├── index.html         # Main HTML file
-│   └── js/
-│       └── app.js         # Vue.js application
-└── uploads/               # Uploaded files (created automatically)
-    └── resumes/           # Student resumes
+│   ├── index.html
+│   ├── src/
+│   │   └── app.js
+│   ├── components/
+│   │   ├── AdminDashboard.js
+│   │   ├── CompanyDashboard.js
+│   │   ├── StudentDashboard.js
+│   │   ├── Login.js
+│   │   └── Register.js
+│
+├── requirements.txt
+├── README.md
+├── PROJECT_SUMMARY.md
+├── SETUP.md
+├── run_celery.bat
+├── run_celery.sh
+└── __pycache__/
 ```
 
 ## Troubleshooting
@@ -221,3 +242,4 @@ PlacementPortal/
 - Scheduled jobs run in background (daily reminders at 9 AM, monthly reports on 1st at 8 AM)
 - CSV exports are processed asynchronously via Celery
 - All sensitive operations require authentication and proper role
+
