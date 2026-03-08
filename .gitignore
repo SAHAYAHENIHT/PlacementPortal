@@ -23,8 +23,9 @@ wheels/
 .installed.cfg
 *.egg
 
-# Flask
+# Flask / app runtime
 instance/
+backend/instance/
 .webassets-cache
 
 # Database
@@ -56,6 +57,10 @@ frontend/build/
 # Logs
 *.log
 logs/
+
+# Uploads (user files)
+backend/uploads/
+backend/uploads/resumes/
 
 # OS
 .DS_Store
